@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>KickLens</title>
+    <link rel="stylesheet" href="popup.css">
+</head>
+<body>
+    <header class="header">
+        <div class="brand">
+            <img src="assets/icon32.png" alt="KickLens" width="24" height="24" class="brand-icon">
+            <div>
+                <h1 class="brand-title">KickLens</h1>
+                <span class="brand-version">v2.0</span>
+            </div>
+        </div>
+        <button type="button" id="open-options-btn" class="icon-btn" title="Full settings page" aria-label="Open full settings page">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <circle cx="12" cy="12" r="3"></circle>
+                <path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"></path>
+            </svg>
+        </button>
+    </header>
+
+    <section class="card" id="channel-card">
+        <div class="idle-state" id="idle-state">
+            Open any live channel on <strong>kick.com</strong> to view analytics, chat logs, and moderation activity.
+        </div>
+        <div class="live-state" id="live-state" hidden>
+            <div class="channel-top">
+                <div class="channel-name-wrap">
+                    <span class="status-dot" id="status-dot"></span>
+                    <span class="channel-slug" id="channel-slug">@channel</span>
+                </div>
+                <span class="conn-tag" id="conn-tag">Idle</span>
+            </div>
+            <div class="mini-grid">
+                <div class="mini-stat">
+                    <span class="mini-label">Viewers</span>
+                    <span class="mini-val green" id="stat-ccv">0</span>
+                </div>
+                <div class="mini-stat">
+                    <span class="mini-label">3m Eng.</span>
+                    <span class="mini-val cyan" id="stat-eng">0.0%</span>
+                </div>
+                <div class="mini-stat">
+                    <span class="mini-label">Messages</span>
+                    <span class="mini-val" id="stat-msgs">0</span>
+                </div>
+            </div>
+            <button type="button" id="open-modal-btn" class="primary-btn">Open KickLens Modal</button>
+        </div>
+    </section>
+
+    <section class="card">
+        <label class="toggle-row" for="toggle-inline-badge">
+            <span>
+                <strong>Inline channel badge</strong>
+                <small>Show engagement pill in Kick's stream header</small>
+            </span>
+            <input type="checkbox" id="toggle-inline-badge" class="switch">
+        </label>
+        <div class="divider"></div>
+        <label class="toggle-row" for="toggle-chat-notifs">
+            <span>
+                <strong>In-chat notifications</strong>
+                <small>Overlay live activity alerts inside Kick chat</small>
+            </span>
+            <input type="checkbox" id="toggle-chat-notifs" class="switch">
+        </label>
+        <div class="scope-row" id="notif-scope-row">
+            <span class="scope-label">Show</span>
+            <div class="seg-control" role="group" aria-label="In-chat notification filter">
+                <button type="button" class="seg-btn" data-scope="all">All activity</button>
+                <button type="button" class="seg-btn" data-scope="moderation">Moderation only</button>
+            </div>
+        </div>
+    </section>
+
+    <section class="card">
+        <div class="section-head">
+            <h2>Excluded Bots</h2>
+            <span class="muted-note">Built-in: kicklet, kickbot</span>
+        </div>
+        <form id="add-bot-form" class="add-row">
+            <input type="text" id="bot-input" placeholder="Add bot username..." autocomplete="off" aria-label="Bot username">
+            <button type="submit" class="add-btn">Add</button>
+        </form>
+        <div class="chips" id="bot-chips"></div>
+    </section>
+
+    <footer class="footer">
+        <button type="button" id="footer-settings-link" class="link-btn">Open full settings page</button>
+        <span class="toast" id="popup-toast" role="status" aria-live="polite"></span>
+    </footer>
+
+    <script src="popup.js"></script>
+</body>
+</html>

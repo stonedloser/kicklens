@@ -1,30 +1,40 @@
 {
-  "manifest_version": 3,
-  "name": "KickLens: Stream Analyzer",
-  "short_name": "KickLens",
-  "version": "1.0.0",
-  "description": "Supercharge your Kick.com experience. Instantly reveal hidden profile data, track live chat analytics, and access real-time moderation logs.",
-  "author": "StonedLoser",
-  "homepage_url": "https://stonedloser.com/kick/inspector/",
-  "icons": {
-	"16": "assets/icon16.png",
-	"32": "assets/icon32.png",
-    "48": "assets/icon48.png",
-    "128": "assets/icon128.png"
-  },
-  "host_permissions": [
-    "*://*.kick.com/*"
-  ],
-  "permissions": [
-    "storage"
-  ],
-  "options_page": "settings.html",
-  "content_scripts": [
-    {
-      "matches": ["*://*.kick.com/*"],
-      "js": ["content.js"],
-      "css": ["styles.css"],
+   "author": "StonedLoser",
+   "action": {
+      "default_icon": {
+         "128": "assets/icon128.png",
+         "16": "assets/icon16.png",
+         "32": "assets/icon32.png",
+         "48": "assets/icon48.png"
+      },
+      "default_popup": "popup.html",
+      "default_title": "KickLens: Stream Analyzer"
+   },
+   "content_scripts": [ {
+      "js": [
+         "src/state.js",
+         "src/charts.js",
+         "src/realtime.js",
+         "src/styles.js",
+         "src/ui.js",
+         "src/content.js"
+      ],
+      "matches": [ "*://*.kick.com/*" ],
       "run_at": "document_idle"
-    }
-  ]
+   } ],
+   "description": "Instantly reveal hidden profile data, track live chat analytics, and access real-time moderation logs for kick.com.",
+   "homepage_url": "https://stonedloser.com/kick/inspector/",
+   "host_permissions": [ "*://*.kick.com/*" ],
+   "icons": {
+      "128": "assets/icon128.png",
+      "16": "assets/icon16.png",
+      "32": "assets/icon32.png",
+      "48": "assets/icon48.png"
+   },
+   "manifest_version": 3,
+   "name": "KickLens: Stream Analyzer",
+   "options_page": "settings.html",
+   "permissions": [ "storage" ],
+   "short_name": "KickLens",
+   "version": "2.0"
 }
