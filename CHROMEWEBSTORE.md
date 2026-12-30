@@ -84,7 +84,7 @@ English
 ## Privacy Policy
 
 **Privacy Policy URL** [REQUIRED]
-https://stonedloser.com/kick/inspector/ *(confirm your live privacy policy URL in the Developer Dashboard is reachable and states no personal data is collected or transmitted)*
+https://stonedloser.com/kick/inspector/privacy/
 
 ## Distribution
 
